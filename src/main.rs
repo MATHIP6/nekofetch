@@ -33,7 +33,7 @@ fn main() {
         //     String::from("WM"),
         //     std::env::var("DESKTOP_SESSION").unwrap(),
         // ),
-        FetchElement::new(String::from("WM"), String::from("SwayFX")),
+        FetchElement::new(String::from("WM"), std::env::var("XDG_CURRENT_DESKTOP").unwrap_or_else(|_| "Unknown".to_string())),
         FetchElement::new(
             String::from("Shell"),
             std::env::var("SHELL")
